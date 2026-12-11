@@ -311,11 +311,13 @@
       <button type="button" data-view="pile" aria-pressed="true">Pile</button>
       <button type="button" data-view="list" aria-pressed="false">Liste</button>
     </div>
-    <button type="button" class="ibtn" id="menubtn" aria-label="Plus d'options" aria-haspopup="true" aria-expanded="false">⋯</button>
+    <button type="button" class="ibtn" id="menubtn" aria-label="Paramètres" title="Paramètres" aria-haspopup="true" aria-expanded="false">⚙︎</button>
   </div>
-  <div id="menu" role="menu">
+  <div id="menu" role="menu" aria-label="Paramètres">
+    <span class="lbl" style="font-size:15px;color:var(--ink);padding-top:8px">Paramètres</span>
     <span class="lbl">Style</span>
     <div class="themes" id="themes"></div>
+    <span class="lbl">Mes tâches</span>
     <button type="button" role="menuitem" data-m="copy">Copier en texte</button>
     <button type="button" role="menuitem" data-m="export">Exporter (JSON)</button>
     <button type="button" role="menuitem" data-m="import">Importer…</button>
