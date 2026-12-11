@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jette — les styles</title>
+<style>
+body{margin:0;background:#15171c;color:#eef0f5;font:16px/1.4 system-ui,sans-serif;padding:32px 20px 60px}
+h1{text-align:center;margin:0 0 6px;font-size:28px}p.s{text-align:center;color:#9aa0b0;margin:0 0 32px}
+.g{display:flex;flex-wrap:wrap;gap:34px;justify-content:center}
+figure{margin:0;text-align:center}
+iframe{width:390px;height:720px;border:10px solid #000;border-radius:38px;background:#fff;display:block;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+figcaption{margin-top:14px;font-weight:600}figcaption a{display:block;font-weight:400;color:#ffb27a;font-size:14px;margin-top:2px}
+</style></head><body>
+<h1>Jette — 6 styles</h1><p class="s">Exemples avec des cartes de démonstration. Dans l'app : menu ⋯ → Style.</p>
+<div class="g" id="g"></div>
+<script>
+[['classique','✨ Classique'],['postit','🟨 Post-it'],['carnet','📓 Carnet'],['noir','⬛ Tableau noir'],['ardoise','🪨 Ardoise'],['liege','📌 Liège']].forEach(function(t){
+  var u='/?demo=1&view=pile&theme='+t[0], f=document.createElement('figure');
+  f.innerHTML='<iframe loading="lazy" title="'+t[1]+'" src="'+u+'"></iframe><figcaption>'+t[1]+'<a href="/?demo=1&theme='+t[0]+'">Ouvrir en grand</a></figcaption>';
+  document.getElementById('g').appendChild(f);
+});
+</script></body></html>
