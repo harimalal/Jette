@@ -175,8 +175,19 @@
   var $ = function(id){ return document.getElementById(id); };
   var deck = $('deck'), chips = $('chips'), idea = $('idea'), send = $('send');
 
-  // Claude, via l'abonnement du lecteur. null = indisponible hors de Claude.
-  var samplePromise = (window.claude && window.claude.use) ? window.claude.use('sample').catch(function(){ return null; }) : Promise.resolve(null);
+  // Claude : via l'abonnement du lecteur dans Claude, sinon via /api/sample (Cloudflare Pages Function).
+  function apiSample(){
+    return { json: function(prompt){
+      return fetch('/api/sample', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: prompt }) })
+        .then(function(r){
+          return r.json().catch(function(){ return {}; }).then(function(d){
+            if (r.ok && d.result) return d.result;
+            var e = new Error(d.error || 'upstream'); e.code = d.error === 'rate_limited' ? 'rate_limited' : d.error; throw e;
+          });
+        });
+    } };
+  }
+  var samplePromise = (window.claude && window.claude.use) ? window.claude.use('sample').catch(function(){ return null; }) : Promise.resolve(apiSample());
   samplePromise.then(function(s){ if (!s) notice('Ouvre cette page dans Claude pour que tes idées soient décortiquées. Tu peux déjà les noter.'); });
 
   function save(){ write(KEY, JSON.stringify(cards)); }
